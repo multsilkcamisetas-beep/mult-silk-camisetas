@@ -1,6 +1,33 @@
 /* Catálogo MULT SILK — gerenciado pelo painel online. */
 window.MULT_SILK_PRODUCTS = [
   {
+    "id": "camiseta-mx7lmoyi-rcex",
+    "name": "Camiseta Kung Fú",
+    "category": "estampas",
+    "subtitle": "Camiseta preta fabricada em malha Dry Fit 100% Poliamida",
+    "images": [
+      {
+        "src": "assets/uploads/1796304984472-755a7285873d.webp",
+        "label": "Imagem Camiseta Real"
+      },
+      {
+        "src": "assets/uploads/1796304986539-696eb08e4865.webp",
+        "label": "Imagem Camiseta Real"
+      },
+      {
+        "src": "assets/uploads/1796304988496-0bc29f0eec7e.webp",
+        "label": "Imagem Camiseta Real"
+      },
+      {
+        "src": "assets/uploads/1796304990366-972fc902344a.webp",
+        "label": "Imagem Camiseta Real"
+      }
+    ],
+    "badge": "Camiseta Personalizada",
+    "kind": "real",
+    "preview": false
+  },
+  {
     "id": "camiseta-mx7lim9o-l9kn",
     "name": "Camiseta Kung Fú",
     "category": "estampas",
