@@ -1,6 +1,25 @@
 /* Catálogo MULT SILK — gerenciado pelo painel online. */
 window.MULT_SILK_PRODUCTS = [
   {
+    "id": "camiseta-mx7lim9o-l9kn",
+    "name": "Camiseta Kung Fú",
+    "category": "estampas",
+    "subtitle": "Camiseta branca fabricada em malha Dry Fit 100% Poliamida",
+    "images": [
+      {
+        "src": "assets/uploads/1796304889870-180c8230269b.webp",
+        "label": "Imagem Camiseta Real"
+      },
+      {
+        "src": "assets/uploads/1796304891867-d6892c232dd4.webp",
+        "label": "Imagem Camiseta Real"
+      }
+    ],
+    "badge": "Camiseta Personalizada",
+    "kind": "real",
+    "preview": false
+  },
+  {
     "id": "camiseta-mwngipg6-v776",
     "name": "Camiseta Personalizada",
     "category": "estampas",
