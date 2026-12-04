@@ -1,5 +1,6 @@
 // Vercel Serverless Function — MULT SILK admin. Segredos somente no servidor.
 const crypto = require('node:crypto');
+const chatSettings = require('../lib/chat-settings.cjs');
 
 const COOKIE = '__Host-msadmin';
 const MAX_AGE = 12 * 60 * 60;
@@ -117,6 +118,7 @@ module.exports = async function handler(req, res) {
     validConfig();
     if (req.method === 'GET') {
       if (!session(req)) return reply(res, 401, {error: 'Entre com sua senha.'});
+      if (req.query?.mode === 'chat-settings') { const state=await chatSettings.read(); return reply(res,200,{enabled:state.enabled,configured:!!process.env.OPENAI_API_KEY}); }
       if (req.query?.mode === 'session') return reply(res, 200, {ok: true});
       return reply(res, 200, await catalog());
     }
@@ -136,6 +138,11 @@ module.exports = async function handler(req, res) {
       return reply(res, 200, {ok: true});
     }
     if (!session(req)) return reply(res, 401, {error: 'Sua sessão expirou. Entre novamente.'});
+    if (action === 'chat-settings') {
+      if(typeof body.enabled !== 'boolean') fail(400,'Estado inválido.');
+      if(body.enabled && !process.env.OPENAI_API_KEY) fail(400,'Configure OPENAI_API_KEY na Vercel antes de ativar.');
+      return reply(res,200,await chatSettings.write(body.enabled));
+    }
     if (action === 'save') {
       if (typeof body.sha !== 'string' || !/^[a-f0-9]{40}$/.test(body.sha)) fail(400, 'Versão do catálogo inválida.');
       const products = validateProducts(body.products);
