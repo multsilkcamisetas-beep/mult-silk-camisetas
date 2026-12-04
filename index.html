@@ -176,6 +176,12 @@ footer p{max-width:370px;font-size:13px;color:#6b756e;margin:16px 0}
 .location-map iframe{display:block;width:100%;height:360px;border:0}
 @media(max-width:720px){.location-grid{grid-template-columns:1fr}.location-info{padding:25px}.location-map iframe{height:310px}}
 </style>
+<style>
+.chat-launch{position:fixed;right:20px;bottom:86px;z-index:53;border:0;border-radius:40px;background:#1e3128;color:white;padding:12px 17px;font-weight:750;box-shadow:0 10px 30px #14271b45;font-size:13px;cursor:pointer}
+.chat-panel{position:fixed;right:20px;bottom:142px;width:min(380px,calc(100vw - 26px));height:min(570px,calc(100vh - 170px));z-index:57;background:#fff;box-shadow:0 18px 60px #122b2170;border:1px solid #d9e3da;border-radius:20px;display:none;flex-direction:column;overflow:hidden}
+.chat-panel.open{display:flex}.chat-head{background:#1d3528;color:white;padding:16px;display:flex;justify-content:space-between;align-items:start;gap:10px}.chat-head strong{font-size:16px;display:block}.chat-head small{font-size:11px;color:#dcebe1}.chat-head button{background:transparent;color:white;border:0;font-size:25px;cursor:pointer}.chat-messages{padding:15px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;flex:1;background:#f8faf8}.chat-msg{background:#e6efe9;color:#1d3326;align-self:flex-start;padding:11px 12px;border-radius:14px 14px 14px 3px;max-width:94%;font-size:13px;white-space:pre-wrap;line-height:1.55}.chat-msg.user{align-self:flex-end;background:#204d39;color:white;border-radius:14px 14px 3px 14px}.chat-actions{padding:10px 12px;border-top:1px solid #e4e7e3;display:flex;gap:8px;justify-content:space-between}.chat-actions a{font-size:12px;font-weight:700;color:#256345;text-decoration:none}.chat-actions small{font-size:10px;color:#738078;max-width:160px;line-height:1.25}.chat-form{padding:11px;border-top:1px solid #e4e7e3;display:flex;gap:8px}.chat-form input{border:1px solid #ccd8cd;border-radius:10px;flex:1;min-width:0;padding:12px 10px;font:inherit;font-size:13px}.chat-form button{border:0;background:#205c40;color:white;border-radius:10px;font-weight:700;padding:0 13px}.chat-form button:disabled{opacity:.5}
+@media(max-width:600px){.chat-launch{right:13px;bottom:76px}.chat-panel{right:8px;bottom:128px;width:calc(100vw - 16px);height:min(560px,calc(100vh - 145px))}}
+</style>
 </head>
 <body>
 <div class="announcement">MULT SILK CAMISETAS &nbsp;•&nbsp; SEU PROJETO, NOSSA PERSONALIZAÇÃO &nbsp;•&nbsp; PEDIDO MÍNIMO: 10 PEÇAS</div>
@@ -235,6 +241,26 @@ $('sendQuote').addEventListener('click',()=>{const name=$('clientName').value.tr
 $('year').textContent=new Date().getFullYear();
 const menu=$('menuBtn');menu.addEventListener('click',()=>{const open=$('navlinks').classList.toggle('open');menu.textContent=open?'×':'☰';menu.setAttribute('aria-expanded',String(open))});document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{$('navlinks').classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-expanded','false')}));
 render();
+</script>
+<button class="chat-launch" id="chatToggle" type="button" aria-controls="chatPanel" aria-expanded="false">✦ Atendimento com IA</button>
+<section class="chat-panel" id="chatPanel" aria-label="Atendimento virtual Mult Silk Camisetas" role="region">
+  <div class="chat-head"><div><strong>✦ Assistente Mult Silk Camisetas</strong><small>Orientação de produtos e orçamentos</small></div><button type="button" id="chatClose" aria-label="Fechar atendimento">×</button></div>
+  <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-msg">Olá! 👋 Eu sou o assistente virtual da Mult Silk Camisetas. Posso orientar sobre camisetas, uniformes e personalização. Trabalhamos com pedidos a partir de 10 peças. O que você procura?</div></div>
+  <div class="chat-actions"><small>Atendimento automatizado. Valores e prazos são confirmados pela equipe.</small><a id="chatWhatsApp" href="https://wa.me/5516981373999" target="_blank" rel="noopener">Continuar no WhatsApp ↗</a></div>
+  <form class="chat-form" id="chatForm"><input id="chatInput" aria-label="Escrever mensagem ao assistente" maxlength="700" placeholder="Ex.: preciso de 30 camisetas" required autocomplete="off"><button id="chatSend" type="submit">Enviar</button></form>
+</section>
+<script>
+(()=>{const $=id=>document.getElementById(id);
+// Assistente com IA — a chave fica somente no servidor /api/chat.js.
+const chatHistory=[];
+function chatOpen(open){$('chatPanel').classList.toggle('open',open);$('chatToggle').setAttribute('aria-expanded',String(open));if(open)$('chatInput').focus();}
+$('chatToggle').addEventListener('click',()=>chatOpen(!$('chatPanel').classList.contains('open')));
+$('chatClose').addEventListener('click',()=>chatOpen(false));
+function chatMessage(role,content){const div=document.createElement('div');div.className='chat-msg'+(role==='user'?' user':'');div.textContent=content;$('chatMessages').appendChild(div);$('chatMessages').scrollTop=$('chatMessages').scrollHeight;}
+$('chatForm').addEventListener('submit',async e=>{e.preventDefault();const input=$('chatInput'),question=input.value.trim();if(!question||$('chatSend').disabled)return;input.value='';chatMessage('user',question);chatHistory.push({role:'user',content:question});$('chatSend').disabled=true;try{const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:chatHistory.slice(-10)})});const data=await res.json();if(!res.ok)throw new Error(data.error||'Assistente indisponível');const reply=String(data.reply||'').trim();if(reply){chatHistory.push({role:'assistant',content:reply});chatMessage('assistant',reply);}else{chatMessage('assistant','Não consegui responder. Continue pelo WhatsApp.');}}catch(error){chatMessage('assistant',(error.message||'Assistente indisponível.')+' Você pode solicitar orçamento pelo WhatsApp.');}finally{$('chatSend').disabled=false;}});
+$('chatWhatsApp').addEventListener('click',e=>{if(!chatHistory.length)return;const summary=chatHistory.map(m=>(m.role==='user'?'Cliente: ':'Assistente: ')+m.content).join('\n');const msg='Olá, Mult Silk Camisetas! Conversei com o atendente do site e gostaria de um orçamento.\n\n'+summary.slice(0,1400);e.currentTarget.href='https://wa.me/5516981373999?text='+encodeURIComponent(msg);});
+
+})();
 </script>
 </body>
 </html>
