@@ -1,7 +1,9 @@
 'use strict';
+const chatSettings=require('../lib/chat-settings.cjs');
 const calls=new Map();const PHONE='5516981373999';
 function send(res,status,data){res.statusCode=status;res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','no-store');res.end(JSON.stringify(data));}
 module.exports=async(req,res)=>{
+ if(req.method==='GET'){try{return send(res,200,{enabled:!!process.env.OPENAI_API_KEY&&(await chatSettings.read()).enabled});}catch{return send(res,200,{enabled:false});}}
  if(req.method!=='POST')return send(res,405,{error:'Método não permitido.'});
  const origin=req.headers.origin,host=req.headers['x-forwarded-host']||req.headers.host;
  try{if(!origin||new URL(origin).host!==host)return send(res,403,{error:'Origem não autorizada.'});}catch{return send(res,403,{error:'Origem não autorizada.'});}
@@ -10,6 +12,7 @@ module.exports=async(req,res)=>{
  if(v.count>12)return send(res,429,{error:'Limite temporário de mensagens. Continue pelo WhatsApp.',whatsapp:'https://wa.me/'+PHONE});
  if(!process.env.OPENAI_API_KEY)return send(res,503,{error:'O atendente virtual ainda não foi ativado. Continue pelo WhatsApp.',whatsapp:'https://wa.me/'+PHONE});
  try{
+  if(!(await chatSettings.read()).enabled)return send(res,503,{error:'Atendimento virtual desativado. Continue pelo WhatsApp.'});
   const body=typeof req.body==='string'?JSON.parse(req.body):req.body||{};
   if(JSON.stringify(body).length>12000||!Array.isArray(body.messages)||!body.messages.length||body.messages.length>12)return send(res,400,{error:'Mensagem inválida.'});
   const history=body.messages.map(m=>({role:m.role==='assistant'?'assistant':'user',content:String(m.content||'').slice(0,900)})).filter(m=>m.content.trim());
