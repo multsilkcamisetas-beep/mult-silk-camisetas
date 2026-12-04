@@ -242,7 +242,7 @@ $('year').textContent=new Date().getFullYear();
 const menu=$('menuBtn');menu.addEventListener('click',()=>{const open=$('navlinks').classList.toggle('open');menu.textContent=open?'×':'☰';menu.setAttribute('aria-expanded',String(open))});document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{$('navlinks').classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-expanded','false')}));
 render();
 </script>
-<button class="chat-launch" id="chatToggle" type="button" aria-controls="chatPanel" aria-expanded="false">✦ Atendimento com IA</button>
+<button class="chat-launch" id="chatToggle" hidden style="display:none" type="button" aria-controls="chatPanel" aria-expanded="false">✦ Atendimento com IA</button>
 <section class="chat-panel" id="chatPanel" aria-label="Atendimento virtual Mult Silk Camisetas" role="region">
   <div class="chat-head"><div><strong>✦ Assistente Mult Silk Camisetas</strong><small>Orientação de produtos e orçamentos</small></div><button type="button" id="chatClose" aria-label="Fechar atendimento">×</button></div>
   <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-msg">Olá! 👋 Eu sou o assistente virtual da Mult Silk Camisetas. Posso orientar sobre camisetas, uniformes e personalização. Trabalhamos com pedidos a partir de 10 peças. O que você procura?</div></div>
@@ -253,6 +253,8 @@ render();
 (()=>{const $=id=>document.getElementById(id);
 // Assistente com IA — a chave fica somente no servidor /api/chat.js.
 const chatHistory=[];
+async function refreshChat(){try{const r=await fetch('/api/chat',{cache:'no-store'});const d=await r.json();const enabled=r.ok&&d.enabled===true;$('chatToggle').hidden=!enabled;$('chatToggle').style.display=enabled?'':'none';if(!enabled)chatOpen(false);}catch{$('chatToggle').hidden=true;$('chatToggle').style.display='none';chatOpen(false);}}
+refreshChat();window.addEventListener('focus',refreshChat);
 function chatOpen(open){$('chatPanel').classList.toggle('open',open);$('chatToggle').setAttribute('aria-expanded',String(open));if(open)$('chatInput').focus();}
 $('chatToggle').addEventListener('click',()=>chatOpen(!$('chatPanel').classList.contains('open')));
 $('chatClose').addEventListener('click',()=>chatOpen(false));
