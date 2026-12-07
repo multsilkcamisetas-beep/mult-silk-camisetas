@@ -716,6 +716,10 @@ window.MULT_SILK_PRODUCTS = [
       {
         "src": "assets/foto-12.webp",
         "label": "Frente"
+      },
+      {
+        "src": "assets/uploads/1796650019395-c8b34a87dffa.webp",
+        "label": "Galera Usando a Camiseta"
       }
     ],
     "badge": "Estampa",
