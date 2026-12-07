@@ -1,6 +1,30 @@
 /* Catálogo MULT SILK — gerenciado pelo painel online. */
 window.MULT_SILK_PRODUCTS = [
   {
+    "id": "classic-1971",
+    "name": "Camiseta retrô 1971 Classic — fita cassete",
+    "category": "estampas",
+    "subtitle": "Estampa retrô com fita cassete em camiseta preta.",
+    "images": [
+      {
+        "src": "assets/premium/classic-1971-1.webp",
+        "label": "Prévia estilizada",
+        "isPreview": true
+      },
+      {
+        "src": "assets/foto-12.webp",
+        "label": "Frente"
+      },
+      {
+        "src": "assets/uploads/1796650019395-c8b34a87dffa.webp",
+        "label": "Galera Usando a Camiseta"
+      }
+    ],
+    "badge": "Estampa",
+    "kind": "real",
+    "preview": true
+  },
+  {
     "id": "camiseta-mxdaiv09-kqql",
     "name": "Camisa polo em malha PV (malha fria).",
     "category": "uniformes",
@@ -696,30 +720,6 @@ window.MULT_SILK_PRODUCTS = [
       {
         "src": "assets/foto-10.webp",
         "label": "Frente"
-      }
-    ],
-    "badge": "Estampa",
-    "kind": "real",
-    "preview": true
-  },
-  {
-    "id": "classic-1971",
-    "name": "Camiseta retrô 1971 Classic — fita cassete",
-    "category": "estampas",
-    "subtitle": "Estampa retrô com fita cassete em camiseta preta.",
-    "images": [
-      {
-        "src": "assets/premium/classic-1971-1.webp",
-        "label": "Prévia estilizada",
-        "isPreview": true
-      },
-      {
-        "src": "assets/foto-12.webp",
-        "label": "Frente"
-      },
-      {
-        "src": "assets/uploads/1796650019395-c8b34a87dffa.webp",
-        "label": "Galera Usando a Camiseta"
       }
     ],
     "badge": "Estampa",
