@@ -1,6 +1,33 @@
 /* Catálogo MULT SILK — gerenciado pelo painel online. */
 window.MULT_SILK_PRODUCTS = [
   {
+    "id": "camiseta-mxdaiv09-kqql",
+    "name": "Camisa polo em malha PV (malha fria).",
+    "category": "uniformes",
+    "subtitle": "Camisa polo em malha PV (malha fria), gola, punhos e detalhes laterais em vermelho.",
+    "images": [
+      {
+        "src": "assets/uploads/1796649206114-2ee63b897cc4.webp",
+        "label": "Camiseta Real, Fundo Ilustrativo."
+      },
+      {
+        "src": "assets/uploads/1796649208581-f4b281b57b70.webp",
+        "label": "Camiseta Real, Fundo Ilustrativo."
+      },
+      {
+        "src": "assets/uploads/1796649211114-5491bb393950.webp",
+        "label": "Camiseta Real, Fundo Ilustrativo."
+      },
+      {
+        "src": "assets/uploads/1796649213622-1af4604e5cb8.webp",
+        "label": "Camiseta Real, Fundo Ilustrativo."
+      }
+    ],
+    "badge": "Camiseta Personalizada",
+    "kind": "real",
+    "preview": false
+  },
+  {
     "id": "camiseta-mxda17a6-jooe",
     "name": "Camiseta Interclasse",
     "category": "formaturas",
