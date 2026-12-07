@@ -1,6 +1,33 @@
 /* Catálogo MULT SILK — gerenciado pelo painel online. */
 window.MULT_SILK_PRODUCTS = [
   {
+    "id": "camiseta-mxda17a6-jooe",
+    "name": "Camiseta Interclasse",
+    "category": "formaturas",
+    "subtitle": "Camiseta para Interclasse em malha Dry Fit, Sublimação Total.",
+    "images": [
+      {
+        "src": "assets/uploads/1796648350299-efab81e88753.webp",
+        "label": "Imagem da Camiseta Real, Fundo Ilustrativo"
+      },
+      {
+        "src": "assets/uploads/1796648352621-b297bfe41ffc.webp",
+        "label": "Imagem da Camiseta Real, Fundo Ilustrativo"
+      },
+      {
+        "src": "assets/uploads/1796648354834-33de699b6163.webp",
+        "label": "Imagem da Camiseta Real, Fundo Ilustrativo"
+      },
+      {
+        "src": "assets/uploads/1796648356907-89c13b681a6f.webp",
+        "label": "Imagem da Camiseta Real, Fundo Ilustrativo"
+      }
+    ],
+    "badge": "Camiseta Personalizada",
+    "kind": "real",
+    "preview": false
+  },
+  {
     "id": "camiseta-mx7lmoyi-rcex",
     "name": "Camiseta Kung Fú",
     "category": "estampas",
